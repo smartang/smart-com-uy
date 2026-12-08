@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastián Martínez — Engineering Leader</title>
+<meta name="description" content="Sebastián Martínez Angrisano — Engineering Manager en Headway. 20+ años construyendo y escalando productos cloud.">
+<meta property="og:title" content="Sebastián Martínez — Engineering Leader">
+<meta property="og:image" content="assets/sebastian.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d; --panel:#0e121a; --panel-2:#131926; --line:#1f2737; --text:#e8ecf3; --muted:#8a94a8;
+    --cyan:#5ee1ff; --violet:#9b7bff; --lime:#b6f36a; --sun:#ffc94d;
+    --sans:"Space Grotesk", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none!important}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* background */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 85% 5%, rgba(155,123,255,.22), transparent 60%),
+      radial-gradient(500px 380px at 10% 30%, rgba(94,225,255,.13), transparent 60%),
+      var(--bg)}
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.35;
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%)}
+
+  nav{position:sticky;top:12px;z-index:20;margin-top:12px}
+  nav .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(14,18,26,.72);backdrop-filter:blur(14px)}
+  .logo{font-family:var(--mono);font-size:14px}
+  .logo .p{color:var(--lime)}
+  .logo .c{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .nav-r{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
+  .nav-r a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-family:var(--mono)}
+  .lang button{background:none;border:0;color:var(--muted);font:500 12px var(--mono);padding:6px 11px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+
+  /* hero */
+  .hero{padding:90px 0 60px;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;background:var(--panel)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,243,106,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(182,243,106,0)}100%{box-shadow:0 0 0 0 rgba(182,243,106,0)}}
+  h1{font-size:clamp(48px,7.4vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:600;margin:26px 0 24px}
+  .grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,#ff8bd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:20px;color:var(--muted);max-width:40ch}
+  .sub b{color:var(--text);font-weight:500}
+  .typed{font-family:var(--mono);color:var(--cyan);font-size:15px;margin-top:22px;min-height:24px}
+  .typed::before{content:"> ";color:var(--lime)}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s, transform .2s}
+  .btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .photo{position:relative;border-radius:24px;padding:1px;background:linear-gradient(160deg,var(--cyan),transparent 40%,transparent 60%,var(--violet))}
+  .photo .in{border-radius:23px;overflow:hidden;background:var(--panel);position:relative}
+  .photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+  .photo .cap{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 14px;border-radius:14px;background:rgba(7,9,13,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  .photo .cap b{color:var(--text);font-weight:500}
+
+  /* bento */
+  .label{font-family:var(--mono);font-size:12.5px;color:var(--cyan);letter-spacing:.06em;margin-bottom:14px;display:block}
+  h2{font-size:clamp(32px,4.2vw,54px);letter-spacing:-.035em;line-height:1.02;font-weight:600;margin-bottom:36px;max-width:22ch}
+  section{padding:80px 0}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:border-color .25s, transform .25s}
+  .tile:hover{border-color:#33405a;transform:translateY(-3px)}
+  .tile h3{font-size:21px;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}
+  .tile p{color:var(--muted);font-size:15px}
+  .t-about{grid-column:span 4;grid-row:span 2}
+  .t-about p{font-size:17px;color:#c3cbda;margin-bottom:14px}
+  .t-num{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between}
+  .t-num b{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:1}
+  .t-num:nth-of-type(2) b{color:var(--cyan)} .t-num:nth-of-type(3) b{color:var(--violet)}
+  .t-skill{grid-column:span 2}
+  .t-skill .k{font-family:var(--mono);font-size:12px;color:var(--lime);margin-bottom:14px;display:block}
+  .t-wide{grid-column:span 3}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chips span{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);color:#b8c1d3}
+  .glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(60px);opacity:.25;right:-80px;bottom:-100px}
+
+  /* log / timeline */
+  .log{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+  .log-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .log-h i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .entry{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 28px;border-bottom:1px solid var(--line);position:relative}
+  .entry:last-child{border-bottom:0}
+  .entry:hover{background:var(--panel-2)}
+  .entry .d{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+  .entry .d em{display:block;font-style:normal;color:var(--lime);font-size:11.5px;margin-top:4px}
+  .entry h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+  .entry h3 small{font-size:15px;color:var(--cyan);font-weight:500;margin-left:8px;letter-spacing:0}
+  .entry p{color:var(--muted);margin-top:6px;max-width:70ch;font-size:15.5px}
+
+  /* quotes */
+  .qs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .q{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:30px}
+  .q p{font-size:21px;line-height:1.45;letter-spacing:-.01em}
+  .q span{display:block;margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .q span::before{content:"— ";color:var(--violet)}
+
+  /* life */
+  .life{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .life .tile{display:flex;flex-direction:column;gap:6px}
+  .life .em{font-size:34px;line-height:1;margin-bottom:10px}
+  .life .fam{grid-column:span 2;grid-row:span 2;justify-content:flex-end;min-height:280px;
+    background:radial-gradient(420px 260px at 0% 0%, rgba(255,201,77,.16), transparent 70%),var(--panel)}
+  .life .fam h3{font-size:30px;letter-spacing:-.025em}
+  .life .fam p{font-size:17px}
+  .life .fam{min-height:460px;cursor:pointer;outline:none}
+  .life .fam .ph{position:absolute;inset:0;z-index:0}
+  .life .fam .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:opacity .45s ease, transform .8s ease}
+  .life .fam .pb{opacity:0}
+  .life .fam:hover .pb,.life .fam:focus-visible .pb,.life .fam.flip .pb{opacity:1}
+  .life .fam:hover .ph img,.life .fam.flip .ph img{transform:scale(1.03)}
+  .life .fam::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(to top, rgba(7,9,13,.96) 0%, rgba(7,9,13,.75) 28%, rgba(7,9,13,0) 58%)}
+  .life .fam > :not(.ph){position:relative;z-index:2}
+  .life .fam p{color:#c9d1df}
+  .life .fam .hint{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:999px;
+    background:rgba(7,9,13,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:var(--text);transition:opacity .3s}
+  .life .fam:hover .hint,.life .fam.flip .hint{opacity:0}
+  .life .fam .hint i{font-style:normal}.life .fam .hint .tc{display:none}
+  @media (hover:none){.life .fam .hint .hv{display:none}.life .fam .hint .tc{display:inline}}
+  .life .mate{grid-column:span 2;background:radial-gradient(360px 200px at 100% 0%, rgba(182,243,106,.14), transparent 70%),var(--panel)}
+  .life .half{grid-column:span 2}
+  .life .friends{background:radial-gradient(360px 200px at 0% 100%, rgba(155,123,255,.16), transparent 70%),var(--panel)}
+  .life .beer{background:radial-gradient(360px 200px at 100% 100%, rgba(255,201,77,.14), transparent 70%),var(--panel)}
+  .life .beer code{font-family:var(--mono);font-size:13px;color:var(--sun);margin-top:8px;display:block}
+  .life .mate code{font-family:var(--mono);font-size:13px;color:var(--lime);margin-top:8px;display:block}
+
+  .contact{text-align:center;padding:110px 0 90px}
+  .contact h2{margin:0 auto 18px;font-size:clamp(44px,7vw,92px);max-width:none}
+  .contact p{color:var(--muted);max-width:48ch;margin:0 auto 32px;font-size:18px}
+  footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .r{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+  .r.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none}.dot,.logo .c{animation:none}}
+
+  @media (max-width:960px){
+    .nav-r a{display:none}
+    .hero{grid-template-columns:1fr;padding-top:50px}
+    .photo{max-width:360px}
+    .bento{grid-template-columns:1fr 1fr}
+    .t-about,.t-wide{grid-column:span 2;grid-row:auto}
+    .t-num,.t-skill{grid-column:span 1}
+    .entry{grid-template-columns:1fr;gap:6px}
+    .qs{grid-template-columns:1fr}
+    .life{grid-template-columns:1fr 1fr}
+    .life .tile[style]{grid-column:span 2!important}
+  }
+  @media (max-width:640px){
+    .life .mate{min-height:0}
+    .life .fam{min-height:0;padding-top:0}
+    .life .fam .ph{position:relative;inset:auto;margin:0 -26px 20px;aspect-ratio:4/3}
+    .life .fam::after{display:none}
+    .life .fam p{color:var(--muted)}
+  }
+  @media (max-width:560px){.t-num,.t-skill{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<nav class="wrap">
+  <div class="bar">
+    <a class="logo" href="#top"><span class="p">~/</span>smart.com.uy<span class="c"></span></a>
+    <div class="nav-r">
+      <a href="#about"><span lang="es">sobre_mí</span><span lang="en">about</span></a>
+      <a href="#log"><span lang="es">trayectoria</span><span lang="en">experience</span></a>
+      <a href="#life"><span lang="es">vida</span><span lang="en">life</span></a>
+      <a href="#contact"><span lang="es">contacto</span><span lang="en">contact</span></a>
+      <div class="lang" role="group" aria-label="Language"><button data-set="es" aria-pressed="true">ES</button><button data-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div class="r">
+    <span class="status"><span class="dot"></span><span lang="es">Engineering Manager @ Headway</span><span lang="en">Engineering Manager @ Headway</span></span>
+    <h1>Sebastián<br><span class="grad">Martínez.</span></h1>
+    <p class="sub">
+      <span lang="es">Líder de ingeniería con <b>20+ años</b> construyendo y escalando productos cloud. Uruguayo, en California desde hace casi una década.</span>
+      <span lang="en">Engineering leader with <b>20+ years</b> building and scaling cloud products. Uruguayan, based in California for almost a decade.</span>
+    </p>
+    <div class="typed" id="typed" aria-live="polite"></div>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/martinezsebastian/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="#log"><span lang="es">Ver trayectoria ↓</span><span lang="en">See experience ↓</span></a>
+    </div>
+  </div>
+  <div class="photo r"><div class="in">
+    <img src="assets/sebastian.jpg" alt="Sebastián Martínez">
+    <div class="cap"><span><b>Bay Area</b>, CA</span><span>🇺🇾 Montevideo</span></div>
+  </div></div>
+</header>
+
+<section id="about" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label r">// 01 · <span lang="es">sobre mí</span><span lang="en">about</span></span>
+    <h2 class="r"><span lang="es">Construyo equipos que construyen grandes productos.</span><span lang="en">I build teams that build great products.</span></h2>
+    <div class="bento">
+      <div class="tile t-about r">
+        <p lang="es">Mi primer trabajo “oficial” como desarrollador fue en 2006, en Montevideo. En 2014 llegó mi primera experiencia internacional con CASE, adquirida por WeWork en 2015 — y de ahí a California, donde pasé casi diez años creciendo de Software Engineer a Engineering Manager.</p>
+        <p lang="en">My first “official” development job was in 2006, in Montevideo. In 2014 came my first international role with CASE, acquired by WeWork in 2015 — which brought me to California, where I spent nearly ten years growing from Software Engineer to Engineering Manager.</p>
+        <p lang="es">Hoy en Headway lidero ingeniería en una misión que importa: que encontrar terapia que acepte tu seguro sea simple. Me enfoco en claridad, procesos transparentes y en que cada persona haga el mejor trabajo de su carrera.</p>
+        <p lang="en">Today at Headway I lead engineering on a mission that matters: making it simple to find therapy that takes your insurance. I focus on clarity, transparent processes and helping people do the best work of their careers.</p>
+        <div class="chips"><span>leadership</span><span>distributed-systems</span><span>full-stack</span><span>cloud</span><span>ai-tooling</span></div>
+        <div class="glow" style="background:var(--violet)"></div>
+      </div>
+      <div class="tile t-num r"><span class="mono" style="color:var(--muted);font-size:12px">years_in_tech</span><b>20+</b><p lang="es">De la web temprana a la nube.</p><p lang="en">From the early web to the cloud.</p></div>
+      <div class="tile t-num r"><span class="mono" style="color:var(--muted);font-size:12px">years_leading</span><b>5+</b><p lang="es">Liderando equipos de ingeniería.</p><p lang="en">Leading engineering teams.</p></div>
+
+      <div class="tile t-skill r"><span class="k">01 / lead</span><h3><span lang="es">Liderazgo</span><span lang="en">Leadership</span></h3><p lang="es">Contratación, mentoría, planificación y calma ante lo inesperado.</p><p lang="en">Hiring, mentorship, planning and calm under pressure.</p></div>
+      <div class="tile t-skill r"><span class="k">02 / domains</span><h3><span lang="es">Real estate y salud mental</span><span lang="en">Real estate & mental health</span></h3><p lang="es">Casi diez años en real estate y espacios de trabajo en WeWork; hoy, acceso a salud mental en Headway.</p><p lang="en">Nearly ten years in real estate and workspaces at WeWork; today, mental health access at Headway.</p></div>
+      <div class="tile t-skill r"><span class="k">03 / scale</span><h3><span lang="es">Sistemas cloud que crecen</span><span lang="en">Growing cloud systems</span></h3><p lang="es">Escalar y modernizar plataformas a medida que crece el negocio: de Rails a Go + gRPC, datos espaciales e IoT.</p><p lang="en">Scaling and modernizing platforms as the business grows: Rails to Go + gRPC, spatial data and IoT.</p></div>
+
+      <div class="tile t-wide r"><span class="k mono" style="color:var(--lime);font-size:12px">04 / stack</span><h3>Full-stack</h3><p lang="es">Del prototipo a producción con stakeholders informados, potenciado por IA.</p><p lang="en">From prototype to production, keeping stakeholders in the loop, supercharged by AI.</p>
+        <div class="chips"><span>Go</span><span>gRPC</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Ruby</span><span>PHP</span><span>AI</span><span>Claude Code</span><span>Codex</span></div></div>
+      <div class="tile t-wide r"><span class="k mono" style="color:var(--lime);font-size:12px">05 / <span lang="es">proyecto personal</span><span lang="en">personal project</span></span><h3>smart-calendar.app</h3><p lang="es">Mi SaaS multi-tenant de agendas y recordatorios por SMS, WhatsApp y email.</p><p lang="en">My multi-tenant scheduling & reminder SaaS over SMS, WhatsApp and email.</p>
+        <div class="chips"><span>SaaS</span><span>Twilio</span><span>WhatsApp</span><span>multi-tenant</span></div>
+        <div class="glow" style="background:var(--cyan)"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <span class="label r">// 02 · <span lang="es">trayectoria</span><span lang="en">experience</span></span>
+    <h2 class="r"><span lang="es">git log --career</span><span lang="en">git log --career</span></h2>
+    <div class="log r">
+      <div class="log-h"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">career.log</span></div>
+      <div class="entry"><div class="d">2026 → <span lang="es">hoy</span><span lang="en">now</span><em>HEAD</em></div><div><h3>Headway <small>Engineering Manager</small></h3><p lang="es">Plataforma que conecta pacientes con terapeutas que aceptan su seguro, en una de las empresas de salud mental de más rápido crecimiento en EE.UU.</p><p lang="en">The platform connecting patients with therapists who take their insurance, at one of the fastest-growing mental health companies in the US.</p></div></div>
+      <div class="entry"><div class="d">2015 → 2025<em>~10y</em></div><div><h3>WeWork <small>SWE → Senior → EM</small></h3><p lang="es">Lideré dos equipos (~10 ingenieros) en Location & Spatial Services y la modernización de Rails a Go/gRPC. Real Estate, Platform Systems, Device Intelligence, Design Technology, Website y apps internas.</p><p lang="en">Led two teams (~10 engineers) in Location & Spatial Services and the Rails → Go/gRPC modernization. Real Estate, Platform Systems, Device Intelligence, Design Technology, Website and internal apps.</p></div></div>
+      <div class="entry"><div class="d">2014 → 2015<em>acquired</em></div><div><h3>CASE <small>Software Engineer</small></h3><p lang="es">Mi primer trabajo internacional: equipo de tecnología para arquitectura y diseño, desde Montevideo. Adquirido por WeWork.</p><p lang="en">My first international role: a building-technology team for architecture and design, from Montevideo. Acquired by WeWork.</p></div></div>
+      <div class="entry"><div class="d">2006 → 2014<em>first commit</em></div><div><h3><span lang="es">Desarrollo de software</span><span lang="en">Software development</span> <small>Montevideo</small></h3><p lang="es">Mi primer trabajo “oficial” como desarrollador, y años construyendo productos web en Uruguay.</p><p lang="en">My first “official” development job, followed by years building web products in Uruguay.</p></div></div>
+      <div class="entry"><div class="d">2013 → 2016<em>community</em></div><div><h3>PHP / MySQL / JS Meetup Uruguay · PHP Day <small><span lang="es">Co-organizador</span><span lang="en">Co-organizer</span></small></h3><p lang="es">Charlas mensuales y una conferencia gratuita para estudiantes con 280+ asistentes, 40+ charlas y 20 speakers.</p><p lang="en">Monthly talks and a free student conference with 280+ attendees, 40+ talks and 20 speakers.</p></div></div>
+      <div class="entry"><div class="d">2000 → 2003<em>init</em></div><div><h3>Instituto Superior Técnico <small>Montevideo</small></h3><p lang="es">Formación técnica en informática. <span class="mono" style="color:var(--lime)">git init</span>.</p><p lang="en">Technical education in computing. <span class="mono" style="color:var(--lime)">git init</span>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="label r">// 03 · <span lang="es">recomendaciones</span><span lang="en">recommendations</span></span>
+    <div class="qs">
+      <div class="q r"><p>“Sebastian is an outstanding engineering manager who excels in simplifying complex concepts.”</p><span>Adam Overton</span></div>
+      <div class="q r"><p>“His proactive approach, strategic planning, and calmness in the face of unexpected challenges were invaluable.”</p><span>Oleksandr Soloviov</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="life" style="padding-top:20px">
+  <div class="wrap">
+    <span class="label r">// 04 · <span lang="es">fuera del código</span><span lang="en">off the clock</span></span>
+    <h2 class="r"><span lang="es">Cuando cierro la laptop.</span><span lang="en">When the laptop closes.</span></h2>
+    <div class="life">
+      <div class="tile fam r" tabindex="0" aria-label="Family photo">
+        <div class="ph">
+          <img class="pa" src="assets/family.jpg" alt="Sebastián with his family">
+          <img class="pb" src="assets/family-funny.jpg" alt="" aria-hidden="true">
+        </div>
+        <span class="hint"><span lang="es"><i class="hv">pasá el mouse</i><i class="tc">tocá la foto</i> 😜</span><span lang="en"><i class="hv">hover me</i><i class="tc">tap the photo</i> 😜</span></span>
+        <h3><span lang="es">Esposo y papá orgulloso de dos</span><span lang="en">Husband & proud dad of two</span></h3>
+        <p lang="es">Mi familia es mi equipo favorito y mi mejor proyecto. Todo lo demás viene después.</p>
+        <p lang="en">My family is my favorite team and my best project. Everything else comes second.</p>
+      </div>
+      <div class="tile mate r">
+        <div class="em" aria-hidden="true">🧉</div>
+        <h3><span lang="es">Mate &gt; café</span><span lang="en">Mate &gt; coffee</span></h3>
+        <p lang="es">Bien uruguayo: en vez de café, un mate (y el termo bajo el brazo).</p>
+        <p lang="en">Proper Uruguayan: instead of coffee, it's mate (thermos under the arm).</p>
+        <code>while (working) { mate.refill(); }</code>
+      </div>
+      <div class="tile r">
+        <div class="em" aria-hidden="true">🎲</div>
+        <h3><span lang="es">Juegos de mesa</span><span lang="en">Board games</span></h3>
+        <p lang="es">Estrategia, risas y alguna revancha.</p>
+        <p lang="en">Strategy, laughs and the occasional rematch.</p>
+      </div>
+      <div class="tile r">
+        <div class="em" aria-hidden="true">⌨️🖱️</div>
+        <h3><span lang="es">Videojuegos en PC</span><span lang="en">PC gaming</span></h3>
+        <p lang="es">Teclado y mouse en mano para desconectar.</p>
+        <p lang="en">Keyboard and mouse in hand to unwind.</p>
+      </div>
+      <div class="tile half friends r">
+        <div class="em" aria-hidden="true">🫂</div>
+        <h3><span lang="es">Amigos</span><span lang="en">Friends</span></h3>
+        <p lang="es">Una parte fundamental de mi vida: los que están en las buenas y en las otras.</p>
+        <p lang="en">A huge part of my life: the people who show up for the good times and the hard ones.</p>
+      </div>
+      <div class="tile half beer r">
+        <div class="em" aria-hidden="true">🍺</div>
+        <h3><span lang="es">Cerveza casera</span><span lang="en">Homebrewing</span></h3>
+        <p lang="es">Hacía mi propia cerveza con amigos — y disfrutarla juntos era la mejor parte.</p>
+        <p lang="en">I used to brew my own beer with friends — and enjoying it together was the best part.</p>
+        <code>brew install beer --with=friends</code>
+      </div>
+      <div class="tile r" style="grid-column:span 4;flex-direction:row;align-items:center;gap:20px">
+        <div class="em" aria-hidden="true" style="margin:0">🏐</div>
+        <div>
+          <h3><span lang="es">Volley, desde la tribuna</span><span lang="en">Volleyball, from the stands</span></h3>
+          <p lang="es">Hace un tiempo que no juego, pero me encanta mirarlo — y hoy lo vivo a full con mi hija en la cancha.</p>
+          <p lang="en">It's been a while since I played, but I love watching it — and today I live every point with my daughter on the court.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap r">
+    <span class="label">// 05 ·<span lang="es">contacto</span><span lang="en">contact</span></span>
+    <h2><span lang="es">¿Hablamos<span class="grad">?</span></span><span lang="en">Let's <span class="grad">talk.</span></span></h2>
+    <p lang="es">Liderazgo de ingeniería, producto, plataformas o un buen asado — en español o en inglés.</p>
+    <p lang="en">Engineering leadership, product, platforms or a good asado — in English or Spanish.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="https://www.linkedin.com/in/martinezsebastian/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://smart-calendar.app" target="_blank" rel="noopener">smart-calendar.app ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Sebastián Martínez Angrisano</span><span>built with ♥ · Montevideo ⇄ California</span></div></footer>
+
+<script>
+  const root=document.documentElement;
+  const lines={
+    es:["liderando equipos de ingeniería","escalando sistemas distribuidos","de Montevideo a California","construyendo con IA"],
+    en:["leading engineering teams","scaling distributed systems","from Montevideo to California","building with AI"]
+  };
+  let lang='es', li=0, ci=0, del=false, timer;
+  function tick(){
+    const el=document.getElementById('typed'), w=lines[lang][li%lines[lang].length];
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=w;return}
+    ci+=del?-1:1; el.textContent=w.slice(0,ci);
+    let d=del?28:60;
+    if(!del&&ci===w.length){d=1600;del=true}else if(del&&ci===0){del=false;li++;d=300}
+    timer=setTimeout(tick,d);
+  }
+  function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('lang',l)}catch(e){}clearTimeout(timer);ci=0;del=false;tick()}
+  let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  setLang(saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'));
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
+  const fam=document.querySelector('.fam');
+  if(fam){fam.addEventListener('click',()=>fam.classList.toggle('flip'));fam.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fam.classList.toggle('flip')}});}
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
